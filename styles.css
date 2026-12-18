@@ -21,3 +21,5 @@ button{color:inherit}
 @media(min-width:600px){.app-shell{min-height:100vh;padding-top:24px}.hero-book{height:290px}.screen-heading h1{font-size:50px}.foil-pack{max-height:410px}.card-stage{height:490px}.collection-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.collection-card{min-height:230px}.collection-card .card-art{height:100px}}
 @media(max-height:740px){.hero-book{height:205px}.manual-cover{height:185px;width:132px}.pin-form{margin-top:11px}.pin-digit{height:58px}.tier-legend{padding-top:9px}.privacy-note{margin-top:6px}.app-footer{padding-top:9px}.pack-heading{margin-top:15px}.pack-stage{height:42svh}.card-stage{max-height:47svh}.rarity-heading{margin:8px 0}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+/* Cache-bust for the complete 3 × 2 illustration atlas. */
+.card-art{background-image:url('assets/illustration-atlas.png?v=2')}
