@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b2d">
+  <meta name="description" content="Pek Tugasan 2025 SMK Convent Klang — buka, kumpul dan semak tugasan sekolah anda.">
+  <title>Pek Tugasan 2025 — SMK Convent Klang</title>
+  <link rel="preload" href="assets/illustration-atlas.png" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <script src="access-data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="nebula nebula--one" aria-hidden="true"></div>
+  <div class="nebula nebula--two" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="school-brand">
+        <span class="school-crest" aria-label="Lambang SMK Convent Klang"></span>
+        <span class="school-brand__text">
+          <strong>SMK Convent Klang</strong>
+          <small>Buku Pengurusan 2025</small>
+        </span>
+      </div>
+      <div class="header-actions">
+        <button class="icon-button" id="soundToggle" type="button" aria-label="Hidupkan bunyi" title="Bunyi">♪</button>
+        <button class="icon-button" id="helpButton" type="button" aria-label="Bantuan" title="Bantuan">?</button>
+      </div>
+    </header>
+
+    <section class="screen screen--active" id="loginScreen" aria-labelledby="loginTitle">
+      <div class="hero-book" aria-hidden="true">
+        <div class="hero-book__halo"></div>
+        <div class="manual-cover">
+          <img src="assets/book-cover.jpg" alt="">
+          <span class="manual-cover__shine"></span>
+        </div>
+        <i class="spark spark--a"></i><i class="spark spark--b"></i><i class="spark spark--c"></i>
+      </div>
+      <div class="screen-heading">
+        <p class="eyebrow">Koleksi kad tugasan guru</p>
+        <h1 id="loginTitle">Pek Tugasan <span>2025</span></h1>
+        <div class="ornament"><span></span><b>◆</b><span></span></div>
+        <p class="login-prompt">Masukkan <strong>4 digit terakhir IC</strong> cikgu</p>
+      </div>
+      <form id="pinForm" class="pin-form" autocomplete="off">
+        <div class="pin-boxes" role="group" aria-label="Empat digit PIN">
+          <input class="pin-digit" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 1" autofocus>
+          <input class="pin-digit" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 2">
+          <input class="pin-digit" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 3">
+          <input class="pin-digit" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 4">
+        </div>
+        <p class="form-error" id="pinError" role="status" aria-live="polite"></p>
+        <button class="primary-button" type="submit"><span class="button-lock">⌑</span> Buka pek saya</button>
+      </form>
+      <div class="tier-legend" aria-label="Tahap kad">
+        <div class="tier-legend__rule"><span></span>Tahap kad<span></span></div>
+        <div class="tier-legend__items" id="tierLegend"></div>
+      </div>
+      <p class="privacy-note">PIN diproses pada peranti ini. PIN dan nombor IC penuh tidak dihantar.</p>
+    </section>
+
+    <section class="screen" id="packScreen" aria-labelledby="packTitle" hidden>
+      <div class="screen-heading pack-heading">
+        <p class="eyebrow">Satu pek khas untuk</p>
+        <h2 id="packTitle" class="teacher-name"></h2>
+        <p class="pack-count" id="packCount"></p>
+      </div>
+      <button class="pack-stage" id="tearPack" type="button" aria-label="Koyak pek tugasan">
+        <span class="pack-aura"></span>
+        <span class="foil-pack">
+          <span class="foil-pack__crimp foil-pack__crimp--top"></span>
+          <span class="foil-pack__paper">
+            <img src="assets/book-cover.jpg" alt="">
+            <span class="foil-pack__label"><small>BUKU PENGURUSAN</small><strong>PEK<br>TUGASAN</strong><b>2025</b></span>
+            <span class="foil-pack__school">SMK CONVENT KLANG</span>
+          </span>
+          <span class="foil-pack__crimp foil-pack__crimp--bottom"></span>
+          <span class="foil-pack__glare"></span>
+          <span class="tear-line" aria-hidden="true"></span>
+        </span>
+      </button>
+      <button class="primary-button tear-button" id="tearButton" type="button">✦ &nbsp; Koyak pek</button>
+      <p class="swipe-hint">Atau leret di mana-mana arah</p>
+      <p class="pack-help">Tarik ke kiri atau kanan untuk mengoyak</p>
+    </section>
+
+    <section class="screen" id="cardScreen" aria-labelledby="cardStage" hidden>
+      <div class="card-counter" id="cardCounter"></div>
+      <div class="rarity-heading" id="rarityHeading"></div>
+      <div class="card-stage" id="cardStage" tabindex="0" role="button" aria-label="Leret ke kiri untuk kad seterusnya">
+        <div class="card-back" id="cardBack" aria-hidden="true">
+          <span class="card-back__seal">CCK</span><span class="card-back__orbit"></span><b>PEK<br>TUGASAN<br>2025</b>
+        </div>
+        <article class="task-card" id="taskCard" aria-live="polite"></article>
+        <div class="card-particles" id="cardParticles" aria-hidden="true"></div>
+      </div>
+      <button class="primary-button next-button" id="nextCard" type="button">Kad seterusnya <span>→</span></button>
+      <p class="swipe-hint">Ketik kad atau leret ke kiri</p>
+    </section>
+
+    <section class="screen collection-screen" id="collectionScreen" aria-labelledby="collectionTitle" hidden>
+      <div class="collection-topline">
+        <p class="eyebrow">Semua tugas dalam satu tempat</p>
+        <button class="text-button" id="signOut" type="button">Keluar ↗</button>
+      </div>
+      <h2 id="collectionTitle">Koleksi Tugasan</h2>
+      <p class="collection-teacher teacher-name"></p>
+      <div class="collection-summary" id="collectionSummary"></div>
+      <div class="collection-grid" id="collectionGrid"></div>
+      <button class="secondary-button" id="backToPack" type="button">↻ &nbsp; Buka pek semula</button>
+      <p class="collection-note">Edisi Buku Pengurusan 2025 · SMK Convent Klang</p>
+    </section>
+
+    <footer class="app-footer" id="appFooter">
+      <span>SMK CONVENT KLANG</span><i>✦</i><span>EDISI 2025</span>
+    </footer>
+  </main>
+
+  <dialog class="help-dialog" id="helpDialog">
+    <button class="dialog-close" id="closeHelp" type="button" aria-label="Tutup">×</button>
+    <span class="dialog-star">✧</span>
+    <h2>Cara buka pek</h2>
+    <ol>
+      <li>Masukkan 4 digit terakhir IC cikgu.</li>
+      <li>Leret atau ketik butang untuk koyak pek.</li>
+      <li>Leret ke kiri untuk melihat kad seterusnya.</li>
+      <li>Selepas kad terakhir, semua tugas muncul dalam koleksi.</li>
+    </ol>
+    <p>Maklumat kad bersumberkan Buku Pengurusan 2025.</p>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
